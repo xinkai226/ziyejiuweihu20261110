@@ -1,0 +1,16 @@
+{
+  "music_disc_cream": {
+    "category": "record",
+    "subtitle": "jiuwei.subtitle.music_disc_cream",
+    "sounds": [
+      { "name": "jiuwei:music_disc/cream", "stream": true }
+    ]
+  },
+  "plate_break": {
+    "category": "player",
+    "subtitle": "jiuwei.subtitle.plate_break",
+    "sounds": [
+      { "name": "jiuwei:plate/break" }
+    ]
+  }
+}
