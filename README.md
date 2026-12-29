@@ -1,4 +1,4 @@
-# 链接伙伴 · Jiuwei
+# 链接伙伴 · Linked Companions
 
 > 与狐、狼等伙伴建立链接，可进入合体状态并肩作战的 Minecraft 生存向模组。
 > Minecraft 1.20.1 · Forge 47.x / Fabric · 客户端与服务端均需安装
@@ -95,7 +95,7 @@
 - 重生后 HUD 走三次补推，避免出现"护甲 0/450"的假显示。
 - 日志关键字 `[护甲] 重生补推`、`[护甲自检]` 可用于排查"掉血但护甲没动"。
 
-### 4. 辐射区（`/jiuwei rad`）
+### 4. 辐射区（`/Linked Companions rad`）
 
 一个独立维度，落点是随机街道上空 Y464 跳伞，自动开伞。
 
@@ -115,9 +115,9 @@
 - 撤离点：绿点保底 4 个；扩散到全图期间关闭；消退期换位。按 **F** 且准星对准才能走。
 - 赏金：辐射维度内击杀按原值 **×2**。
 - 进场闸门：单人右键紫信标或准星对准按 F，10 秒倒计时；组队需 30 秒内全员确认，超时或任一人取消即作废。
-- `/jiuwei rad newmap` 可作废当前地图、轮次 +1，下次进场是全新街区。
+- `/Linked Companions rad newmap` 可作废当前地图、轮次 +1，下次进场是全新街区。
 
-### 5. 任务链（`/jiuwei quest`）
+### 5. 任务链（`/Linked Companions quest`）
 
 四类话机任务：**据点（capture）/ 猎杀（hunt）/ 运输（deliver）/ 破坏（sabotage）**，另有一条红衣学姐任务。
 
@@ -126,9 +126,9 @@
 - 取消走投票：单人直接撤；组队需 **60%** 同意（2 人=2/2、3 人=2/3、4 人=3/4）；已投过再点等于撤销。
 - 任务卡出现在三处：右上角 HUD、打开背包时左侧、行囊面板内嵌（仅 Forge）。
 
-### 6. 队伍（`/jiuwei squad`）
+### 6. 队伍（`/Linked Companions squad`）
 
-- 上限默认 4，可用 `/jiuwei squad max <1-64>` 改（写 `config/jiuwei-squad-max.txt`）。
+- 上限默认 4，可用 `/Linked Companions squad max <1-64>` 改（写 `config/Linked Companions-squad-max.txt`）。
 - 落地为原版计分板队伍，名字 `jw_<队长名>`，重启仍在。
 - **建队即关友伤**，模组所有伤害路径都会被挡，外层还有四道兜底。
 - 队员掉线 30 秒提醒、60 秒移出；队长掉线或退队自动移交在线队员。
@@ -136,7 +136,7 @@
 
 ### 7. 经济与商店
 
-- 击杀按血量结算、命中给金币；`/jiuwei money` 查看。
+- 击杀按血量结算、命中给金币；`/Linked Companions money` 查看。
 - 两套货架，不走指令、直接点按钮：
 
 | 货架 | 商品 |
@@ -157,7 +157,7 @@
 
 ### 9. 恐怖生物管理
 
-- `/jiuwei horror` 系列指令：列出、扫描附近 32 格、查看行为学习清单、按半径清除、重读名单、按 modid 追加。
+- `/Linked Companions horror` 系列指令：列出、扫描附近 32 格、查看行为学习清单、按半径清除、重读名单、按 modid 追加。
 - 内置清单含 ARACHNID 2.0（含泰坦巨蟒）、Ophidiophobia（蛇灾全套），并过滤非怪实体。
 - 陌生怪打了你一下，伙伴会自己"学会"它，写进行为学习清单。
 
@@ -172,7 +172,7 @@
 - 按 **T** 打开自绘聊天面板：回车发送、Tab 补全/切频道、Esc 关闭、↑↓ 滚历史。
 - 常驻只读条显示最新 2 行 + 播放条。
 - 三音源：本地目录、电台、网易云（需要粘贴网页 Cookie）。
-- `/jiuwei music panel corner` 可把面板停靠到右中 / 左下 / 右下 / 左上。
+- `/Linked Companions music panel corner` 可把面板停靠到右中 / 左下 / 右下 / 左上。
 
 ### 12. 移动与部署
 
@@ -222,13 +222,13 @@
 ### Forge 47.x
 
 1. 安装 Forge 47.x 客户端与服务端
-2. `jiuwei-0.6.67.jar` 放入 `mods/`
+2. `Linked Companions-0.6.67.jar` 放入 `mods/`
 3. **本版未内嵌前置，需另装** `geckolib-forge-1.20.1-4.8.6.jar`（GeckoLib 4.8.6，必须是 4.x）
 
 ### Fabric
 
 1. 安装 Fabric Loader 0.15.x + Fabric API
-2. `jiuwei-fabric-0.6.67.jar` 放入 `mods/`
+2. `Linked Companions-fabric-0.6.67.jar` 放入 `mods/`
 3. 若启动提示缺少 GeckoLib，补装对应 loader 的 GeckoLib 4.8.6
 
 > 前置缺失时游戏会在启动阶段直接报错退出，不会进到主菜单。
@@ -244,61 +244,61 @@
 
 | 指令 | 作用 |
 |---|---|
-| `/jiuwei link` | 建立 / 解除链接（同 J） |
-| `/jiuwei pet fox\|wolf\|status` | 切换上场伙伴 / 查看两只状态 |
-| `/jiuwei wolf spawn\|link\|status` | 召唤霜风狼、开关合体态、查看状态（Forge） |
-| `/jiuwei wolf cast blade\|tail\|tornado\|summon\|ult` | 技能直放（验收用通道） |
-| `/jiuwei charge [all\|q\|e\|x\|0\|1\|3]` | 技能充满（OP） |
-| `/jiuwei skill grant\|reset <玩家> <技能ID>` | 技能激活 / 清除（OP） |
-| `/jiuwei downed` | 直接进入倒地状态（测试救援流程） |
+| `/Linked Companions link` | 建立 / 解除链接（同 J） |
+| `/Linked Companions pet fox\|wolf\|status` | 切换上场伙伴 / 查看两只状态 |
+| `/Linked Companions wolf spawn\|link\|status` | 召唤霜风狼、开关合体态、查看状态（Forge） |
+| `/Linked Companions wolf cast blade\|tail\|tornado\|summon\|ult` | 技能直放（验收用通道） |
+| `/Linked Companions charge [all\|q\|e\|x\|0\|1\|3]` | 技能充满（OP） |
+| `/Linked Companions skill grant\|reset <玩家> <技能ID>` | 技能激活 / 清除（OP） |
+| `/Linked Companions downed` | 直接进入倒地状态（测试救援流程） |
 
 ### 辐射区
 
 | 指令 | 作用 |
 |---|---|
-| `/jiuwei rad` | 进辐射区（在里面时回中心） |
-| `/jiuwei rad leave` | 退出辐射区回主世界 |
-| `/jiuwei rad newmap` | 换下一轮街区（OP） |
-| `/jiuwei radstatus` | 自查维度 / 池 / 头盔 / 阶段 |
-| `/jiuwei radenter yes\|no` | 紫信标全员进场确认 / 取消 |
-| `/jiuwei radshop helmet\|pill` | 补给兵货架 |
+| `/Linked Companions rad` | 进辐射区（在里面时回中心） |
+| `/Linked Companions rad leave` | 退出辐射区回主世界 |
+| `/Linked Companions rad newmap` | 换下一轮街区（OP） |
+| `/Linked Companions radstatus` | 自查维度 / 池 / 头盔 / 阶段 |
+| `/Linked Companions radenter yes\|no` | 紫信标全员进场确认 / 取消 |
+| `/Linked Companions radshop helmet\|pill` | 补给兵货架 |
 
 ### 任务与队伍
 
 | 指令 | 作用 |
 |---|---|
-| `/jiuwei quest` | 查看四条任务各自状态 |
-| `/jiuwei quest capture\|hunt\|deliver\|sabotage` | 开局一条任务（OP） |
-| `/jiuwei quest cancel` / `vote` | 发起取消 / 投同意票 |
-| `/jiuwei squad max <1-64>` | 队伍上限（OP） |
-| `/jiuwei squad invite <玩家>` | 邀请附近玩家（Fabric 独有） |
-| `/jiuwei squad kick <玩家>` / `leave` | 踢人 / 退队 |
+| `/Linked Companions quest` | 查看四条任务各自状态 |
+| `/Linked Companions quest capture\|hunt\|deliver\|sabotage` | 开局一条任务（OP） |
+| `/Linked Companions quest cancel` / `vote` | 发起取消 / 投同意票 |
+| `/Linked Companions squad max <1-64>` | 队伍上限（OP） |
+| `/Linked Companions squad invite <玩家>` | 邀请附近玩家（Fabric 独有） |
+| `/Linked Companions squad kick <玩家>` / `leave` | 踢人 / 退队 |
 
 ### 经济与补给
 
 | 指令 | 作用 |
 |---|---|
-| `/jiuwei money` | 查看金币 |
-| `/jiuwei money add\|set\|take <数>` / `give <玩家> <数>` | 加 / 设 / 扣 / 转账（OP） |
-| `/jiuwei starter` | 重发开局补给 + 补一枚九尾蛋 |
-| `/jiuwei supply` | 召唤行商补给 |
-| `/jiuwei anvil` | 脚下放九尾锻造台 |
-| `/jiuwei deploy [vanilla\|airdrop\|auto]` | 复活部署方式 |
-| `/jiuwei spawn [village\|default]` | 出生方式 |
+| `/Linked Companions money` | 查看金币 |
+| `/Linked Companions money add\|set\|take <数>` / `give <玩家> <数>` | 加 / 设 / 扣 / 转账（OP） |
+| `/Linked Companions starter` | 重发开局补给 + 补一枚九尾蛋 |
+| `/Linked Companions supply` | 召唤行商补给 |
+| `/Linked Companions anvil` | 脚下放九尾锻造台 |
+| `/Linked Companions deploy [vanilla\|airdrop\|auto]` | 复活部署方式 |
+| `/Linked Companions spawn [village\|default]` | 出生方式 |
 
 ### 规则与联动
 
 | 指令 | 作用 |
 |---|---|
-| `/jiuwei pvp [on\|off\|reset\|query]` | PVP 总开关（OP），改完立即生效 |
-| `/jiuwei chat [chatty\|normal\|quiet\|off\|status]` | 话痨档位 |
-| `/jiuwei horror list\|scan\|learned\|purge\|reload\|add` | 恐怖生物管理 |
-| `/jiuwei compat status\|autotune\|streak` | 连杀兼容（装了 Killstreaks 才有效，Forge） |
-| `/jiuwei ysm [push <模型ID>]` / `ysm upload on\|off` | YSM 模型临时共享与上传闸门（Forge） |
-| `/jiuwei ai status\|on\|off\|url\|key\|model\|prompt\|test` | AI 台词接口 |
-| `/jiuwei marks [on\|off\|debug]` | 单位框选标注（客户端） |
-| `/jiuwei map label\|scale\|reload` | 旅行地图标签（客户端，Forge） |
-| `/jiuwei music ...` | 聊天面板 / 音乐播放器（客户端） |
+| `/Linked Companions pvp [on\|off\|reset\|query]` | PVP 总开关（OP），改完立即生效 |
+| `/Linked Companions chat [chatty\|normal\|quiet\|off\|status]` | 话痨档位 |
+| `/Linked Companions horror list\|scan\|learned\|purge\|reload\|add` | 恐怖生物管理 |
+| `/Linked Companions compat status\|autotune\|streak` | 连杀兼容（装了 Killstreaks 才有效，Forge） |
+| `/Linked Companions ysm [push <模型ID>]` / `ysm upload on\|off` | YSM 模型临时共享与上传闸门（Forge） |
+| `/Linked Companions ai status\|on\|off\|url\|key\|model\|prompt\|test` | AI 台词接口 |
+| `/Linked Companions marks [on\|off\|debug]` | 单位框选标注（客户端） |
+| `/Linked Companions map label\|scale\|reload` | 旅行地图标签（客户端，Forge） |
+| `/Linked Companions music ...` | 聊天面板 / 音乐播放器（客户端） |
 
 ---
 
@@ -309,8 +309,8 @@
 | GeckoLib 4.8.6 | **前置** | 模型与动画库；本版需手动安装 |
 | TaCZ · 永恒枪械工坊：零 | 联动 | 枪械、弹药、弹匣隔离、枪械升级 |
 | JourneyMap | 联动 | 地图标签样式、图标、伙伴位置 |
-| YSM · 是，史蒂夫模型 | 联动 | 合体态临时收起玩家皮肤（`/jiuwei ysm push`） |
-| Killstreaks | 联动 | 连杀播报与奖励节奏，`/jiuwei compat` 自动优化配置 |
+| YSM · 是，史蒂夫模型 | 联动 | 合体态临时收起玩家皮肤（`/Linked Companions ysm push`） |
+| Killstreaks | 联动 | 连杀播报与奖励节奏，`/Linked Companions compat` 自动优化配置 |
 
 以下只在玩法层面推荐，**没有代码对接**，装不装都不影响本模组运行：
 
@@ -324,19 +324,19 @@ The God（业力字段对接除外）、雾中人、危言耸听（Alarmist）�
 
 | 文件 | 用途 |
 |---|---|
-| `jiuwei-squad.txt` | 队伍白名单，一行一个玩家名 |
-| `jiuwei-squad-max.txt` | 队伍人数上限 |
-| `jiuwei-gun-drop.txt` | 枪械掉落概率 |
-| `jiuwei-streak-slots.txt` | 连杀奖励槽位（Forge） |
-| `jiuwei-horror.txt` / `jiuwei-horror-learned.txt` | 恐怖生物额外名单 / 行为学习清单（自动写） |
-| `jiuwei-ai.properties` | AI 台词接口 |
-| `jiuwei-chat.properties` | 话痨档位 |
-| `jiuwei-evac.properties` | 紧急撤离设置 |
-| `jiuwei-memory.txt` | 内存优化 |
-| `jiuwei/music.json`、`jiuwei/radio-bad.txt`、`jiuwei/music/` | 音源、坏台名单、本地音乐目录 |
-| `yes_steve_model/custom/`、`auth/`、`jiuwei_share/` | YSM 本地模型 / 服务端接管 / 共享标记 |
+| `Linked Companions-squad.txt` | 队伍白名单，一行一个玩家名 |
+| `Linked Companions-squad-max.txt` | 队伍人数上限 |
+| `Linked Companions-gun-drop.txt` | 枪械掉落概率 |
+| `Linked Companions-streak-slots.txt` | 连杀奖励槽位（Forge） |
+| `Linked Companions-horror.txt` / `Linked Companions-horror-learned.txt` | 恐怖生物额外名单 / 行为学习清单（自动写） |
+| `Linked Companions-ai.properties` | AI 台词接口 |
+| `Linked Companions-chat.properties` | 话痨档位 |
+| `Linked Companions-evac.properties` | 紧急撤离设置 |
+| `Linked Companions-memory.txt` | 内存优化 |
+| `Linked Companions/music.json`、`Linked Companions/radio-bad.txt`、`Linked Companions/music/` | 音源、坏台名单、本地音乐目录 |
+| `yes_steve_model/custom/`、`auth/`、`Linked Companions_share/` | YSM 本地模型 / 服务端接管 / 共享标记 |
 
-客户端显示相关（Forge 走 `jiuwei-client.toml`）：`marksHud`、`marksHudFollowJourneyMap`、`marksHudScaleGuard`、`inventoryEffectsScroll`。
+客户端显示相关（Forge 走 `Linked Companions-client.toml`）：`marksHud`、`marksHudFollowJourneyMap`、`marksHudScaleGuard`、`inventoryEffectsScroll`。
 
 ---
 
@@ -346,11 +346,11 @@ The God（业力字段对接除外）、雾中人、危言耸听（Alarmist）�
 
 ```bash
 # Forge
-cd jiuwei
+cd Linked Companions
 ./gradlew build
 
 # Fabric
-cd jiuwei-fabric
+cd Linked Companions-fabric
 ./gradlew build
 ```
 
@@ -362,9 +362,9 @@ cd jiuwei-fabric
 
 **两端都有**：辐射区整套、任务链（含队伍共享与投票）、钱包、部署/出生/补给、技能充能与区域技能、话痨、恐怖生物、AI 台词、九尾与霜风狼主体及护甲板体系、友伤拦截、锻造台、投掷物、桃木剑与符纸、铭刻、状态显示改造、聊天面板与音乐、PVP 总开关。
 
-**仅 Forge**：`/jiuwei ysm`、`/jiuwei skill`、`/jiuwei wolf`（含 cast）、`/jiuwei pet`、`/jiuwei compat`、`/jiuwei marks`、`/jiuwei map`、ALT 战术轮盘、队友蓝框描边、队伍标点 Ping、面板「连杀」「队伍」两页。
+**仅 Forge**：`/Linked Companions ysm`、`/Linked Companions skill`、`/Linked Companions wolf`（含 cast）、`/Linked Companions pet`、`/Linked Companions compat`、`/Linked Companions marks`、`/Linked Companions map`、ALT 战术轮盘、队友蓝框描边、队伍标点 Ping、面板「连杀」「队伍」两页。
 
-**仅 Fabric**：`/jiuwei squad invite <玩家>`。
+**仅 Fabric**：`/Linked Companions squad invite <玩家>`。
 
 **实现方式不同但玩法一致**：背包效果接管（Forge 走 `ScreenEvent`，Fabric 走 `ScreenEvents`）、状态栏开关（Forge 走 `ForgeConfigSpec`，Fabric 走类常量）。
 
@@ -385,9 +385,9 @@ cd jiuwei-fabric
 | `[护甲自检]` | 掉血但护甲板没动 |
 | `[队伍自检]` | 友伤拦截是否生效 |
 | `[辐射预载]`、`[空投]`、`[伞]` | 落点区块、下降推进、开伞收发 |
-| `[界面守卫]` | `/jiuwei screen` 的 UI 状态 |
+| `[界面守卫]` | `/Linked Companions screen` 的 UI 状态 |
 
-开发自测参数（正常玩不用管）：`-Djiuwei.selftest=anvil`、`-Djiuwei.throwtest=true`、`-Djiuwei.bagshot=true`、`-Djiuwei.icecanary=true`、`-Djiuwei.pushtest=true`。
+开发自测参数（正常玩不用管）：`-DLinked Companions.selftest=anvil`、`-DLinked Companions.throwtest=true`、`-DLinked Companions.bagshot=true`、`-DLinked Companions.icecanary=true`、`-DLinked Companions.pushtest=true`。
 
 ---
 
