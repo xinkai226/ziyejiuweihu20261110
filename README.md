@@ -406,3 +406,6 @@ cd Linked Companions-fabric
 ## 许可与致谢
 
 详见仓库内的 `LICENSE.txt` 与 `CREDITS.txt`。
+<img width="1280" height="720" alt="出生选择界面_0 3 35" src="https://github.com/user-attachments/assets/6179175b-4660-46cf-a6fc-03699b13e207" />
+
+<img width="1280" height="720" alt="商店主界面_0 3 35" src="https://github.com/user-attachments/assets/e7ea40a7-0ec3-4b5c-9253-f309c209bf3b" />
