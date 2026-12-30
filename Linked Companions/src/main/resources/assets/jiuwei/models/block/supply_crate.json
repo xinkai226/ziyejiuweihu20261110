@@ -1,0 +1,7 @@
+{
+  "parent": "jiuwei:block/supply_crate_body",
+  "textures": {
+    "particle": "jiuwei:block/supply_crate",
+    "crate": "jiuwei:block/supply_crate"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": { "item": "jiuwei:purple_fox_egg" },
+    "title": { "translate": "advancements.jiuwei.lone_walk.title" },
+    "description": { "translate": "advancements.jiuwei.lone_walk.description" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lone": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

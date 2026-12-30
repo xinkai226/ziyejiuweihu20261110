@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": { "item": "jiuwei:purple_fox_egg" },
+    "title": { "translate": "advancements.jiuwei.horror_learn.title" },
+    "description": { "translate": "advancements.jiuwei.horror_learn.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "learn": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

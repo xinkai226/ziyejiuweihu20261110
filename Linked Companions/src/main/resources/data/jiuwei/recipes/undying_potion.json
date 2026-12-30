@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:totem_of_undying" },
+    { "item": "minecraft:glass_bottle" }
+  ],
+  "result": { "item": "jiuwei:undying_potion", "count": 1 }
+}

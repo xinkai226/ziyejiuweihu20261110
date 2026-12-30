@@ -1,0 +1,122 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "jiuwei:block/telephone",
+    "wood": "jiuwei:block/telephone",
+    "dark": "jiuwei:block/telephone",
+    "phone": "jiuwei:block/telephone",
+    "brass": "jiuwei:block/telephone",
+    "dial": "jiuwei:block/telephone",
+    "lamp": "jiuwei:block/telephone",
+    "cloth": "jiuwei:block/telephone"
+  },
+  "elements": [
+    {
+      "comment": "挂墙背板",
+      "from": [2, 5, 0], "to": [14, 24, 2],
+      "faces": {
+        "up":    {"uv": [0, 0, 4, 4], "texture": "#wood"},
+        "down":  {"uv": [0, 0, 4, 4], "texture": "#dark"},
+        "north": {"uv": [0, 0, 4, 4], "texture": "#dark"},
+        "south": {"uv": [0, 0, 4, 4], "texture": "#wood"},
+        "east":  {"uv": [0, 0, 1, 4], "texture": "#wood"},
+        "west":  {"uv": [0, 0, 1, 4], "texture": "#wood"}
+      }
+    },
+    {
+      "comment": "机身",
+      "from": [3, 6, 2], "to": [13, 23, 5],
+      "faces": {
+        "up":    {"uv": [0, 0, 4, 4], "texture": "#dark"},
+        "down":  {"uv": [0, 0, 4, 4], "texture": "#dark"},
+        "north": {"uv": [0, 0, 4, 4], "texture": "#dark"},
+        "south": {"uv": [8, 0, 12, 4], "texture": "#phone"},
+        "east":  {"uv": [8, 0, 12, 4], "texture": "#phone"},
+        "west":  {"uv": [8, 0, 12, 4], "texture": "#phone"}
+      }
+    },
+    {
+      "comment": "转盘",
+      "from": [5.5, 10, 5], "to": [10.5, 15, 5.8],
+      "faces": {
+        "up":    {"uv": [4, 4, 8, 8], "texture": "#dial"},
+        "down":  {"uv": [4, 4, 8, 8], "texture": "#dial"},
+        "north": {"uv": [4, 4, 8, 8], "texture": "#dial"},
+        "south": {"uv": [4, 4, 8, 8], "texture": "#dial"},
+        "east":  {"uv": [4, 4, 6, 8], "texture": "#dial"},
+        "west":  {"uv": [4, 4, 6, 8], "texture": "#dial"}
+      }
+    },
+    {
+      "comment": "铭牌小灯",
+      "from": [4, 17, 5], "to": [6.5, 18.5, 5.6],
+      "faces": {
+        "up":    {"uv": [8, 4, 12, 8], "texture": "#lamp"},
+        "down":  {"uv": [8, 4, 12, 8], "texture": "#lamp"},
+        "north": {"uv": [8, 4, 12, 8], "texture": "#lamp"},
+        "south": {"uv": [8, 4, 12, 8], "texture": "#lamp"},
+        "east":  {"uv": [8, 4, 12, 8], "texture": "#lamp"},
+        "west":  {"uv": [8, 4, 12, 8], "texture": "#lamp"}
+      }
+    },
+    {
+      "comment": "摇柄轴",
+      "from": [11.5, 11, 5], "to": [12.5, 14, 5.9],
+      "faces": {
+        "up":    {"uv": [12, 0, 16, 4], "texture": "#brass"},
+        "down":  {"uv": [12, 0, 16, 4], "texture": "#brass"},
+        "north": {"uv": [12, 0, 16, 4], "texture": "#brass"},
+        "south": {"uv": [12, 0, 16, 4], "texture": "#brass"},
+        "east":  {"uv": [12, 0, 16, 4], "texture": "#brass"},
+        "west":  {"uv": [12, 0, 16, 4], "texture": "#brass"}
+      }
+    },
+    {
+      "comment": "听筒横杆",
+      "from": [2.5, 19, 5], "to": [13.5, 21, 6.6],
+      "faces": {
+        "up":    {"uv": [12, 0, 16, 2], "texture": "#brass"},
+        "down":  {"uv": [12, 0, 16, 2], "texture": "#brass"},
+        "north": {"uv": [12, 0, 16, 2], "texture": "#brass"},
+        "south": {"uv": [12, 0, 16, 2], "texture": "#brass"},
+        "east":  {"uv": [12, 0, 14, 2], "texture": "#brass"},
+        "west":  {"uv": [12, 0, 14, 2], "texture": "#brass"}
+      }
+    },
+    {
+      "comment": "听筒两端加厚（话筒/听筒）",
+      "from": [1.8, 18.2, 4.8], "to": [4.2, 21.8, 6.9],
+      "faces": {
+        "up":    {"uv": [12, 0, 16, 4], "texture": "#brass"},
+        "down":  {"uv": [12, 0, 16, 4], "texture": "#brass"},
+        "north": {"uv": [12, 0, 16, 4], "texture": "#brass"},
+        "south": {"uv": [12, 0, 16, 4], "texture": "#brass"},
+        "east":  {"uv": [12, 0, 16, 4], "texture": "#brass"},
+        "west":  {"uv": [12, 0, 16, 4], "texture": "#brass"}
+      }
+    },
+    {
+      "from": [11.8, 18.2, 4.8], "to": [14.2, 21.8, 6.9],
+      "faces": {
+        "up":    {"uv": [12, 0, 16, 4], "texture": "#brass"},
+        "down":  {"uv": [12, 0, 16, 4], "texture": "#brass"},
+        "north": {"uv": [12, 0, 16, 4], "texture": "#brass"},
+        "south": {"uv": [12, 0, 16, 4], "texture": "#brass"},
+        "east":  {"uv": [12, 0, 16, 4], "texture": "#brass"},
+        "west":  {"uv": [12, 0, 16, 4], "texture": "#brass"}
+      }
+    },
+    {
+      "comment": "垂下来的电话线",
+      "from": [7.5, 0, 3.5], "to": [8.5, 6, 4.5],
+      "faces": {
+        "up":    {"uv": [12, 4, 16, 8], "texture": "#cloth"},
+        "down":  {"uv": [12, 4, 16, 8], "texture": "#cloth"},
+        "north": {"uv": [12, 4, 16, 8], "texture": "#cloth"},
+        "south": {"uv": [12, 4, 16, 8], "texture": "#cloth"},
+        "east":  {"uv": [12, 4, 16, 8], "texture": "#cloth"},
+        "west":  {"uv": [12, 4, 16, 8], "texture": "#cloth"}
+      }
+    }
+  ]
+}

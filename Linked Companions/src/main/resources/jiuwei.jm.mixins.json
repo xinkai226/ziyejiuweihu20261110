@@ -1,0 +1,14 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.ziyete.jiuwei.mixin.jm",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [],
+  "client": [
+    "JourneyMapRadarMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

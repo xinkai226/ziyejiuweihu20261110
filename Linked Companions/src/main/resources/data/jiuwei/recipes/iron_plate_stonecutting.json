@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": { "item": "minecraft:iron_ingot" },
+  "result": "jiuwei:iron_plate",
+  "count": 2
+}

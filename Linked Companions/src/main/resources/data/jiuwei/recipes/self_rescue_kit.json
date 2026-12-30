@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "tag": "minecraft:wool" },
+    { "tag": "minecraft:wool" },
+    { "item": "minecraft:string" },
+    { "item": "minecraft:string" },
+    { "item": "minecraft:string" },
+    { "item": "minecraft:string" },
+    { "tag": "jiuwei:healing_item" }
+  ],
+  "result": { "item": "jiuwei:self_rescue_kit", "count": 1 }
+}

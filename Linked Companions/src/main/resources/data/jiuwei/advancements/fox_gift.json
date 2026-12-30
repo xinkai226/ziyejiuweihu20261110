@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": { "item": "jiuwei:fox_bell" },
+    "title": { "translate": "advancements.jiuwei.fox_gift.title" },
+    "description": { "translate": "advancements.jiuwei.fox_gift.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gift": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

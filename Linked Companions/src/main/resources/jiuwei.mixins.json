@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.ziyete.jiuwei.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "KillstreakResearchCombatMixin",
+    "WolfPackPushMixin",
+    "EntityPushMixin"
+  ],
+  "client": [
+    "MenuScreensFallbackMixin"
+  ],
+  "server": [
+    "ServerRespawnGateMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

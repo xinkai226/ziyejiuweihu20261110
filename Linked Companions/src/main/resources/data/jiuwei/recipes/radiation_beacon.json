@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "jiuwei:beacon_base_blocks"
+    },
+    {
+      "tag": "jiuwei:beacon_base_blocks"
+    },
+    {
+      "tag": "jiuwei:beacon_base_blocks"
+    },
+    {
+      "tag": "jiuwei:beacon_base_blocks"
+    },
+    {
+      "tag": "jiuwei:beacon_base_blocks"
+    },
+    {
+      "tag": "jiuwei:beacon_base_blocks"
+    },
+    {
+      "tag": "jiuwei:beacon_base_blocks"
+    },
+    {
+      "item": "minecraft:beacon"
+    },
+    {
+      "item": "minecraft:obsidian"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "jiuwei:radiation_beacon"
+  }
+}

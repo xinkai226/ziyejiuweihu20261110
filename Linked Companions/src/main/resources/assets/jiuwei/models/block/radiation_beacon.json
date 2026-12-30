@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/beacon",
+  "textures": {
+    "particle": "jiuwei:block/radiation_beacon_glass",
+    "glass": "jiuwei:block/radiation_beacon_glass",
+    "obsidian": "minecraft:block/obsidian",
+    "beacon": "jiuwei:block/radiation_beacon"
+  }
+}

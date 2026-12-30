@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TL",
+    "TL",
+    " S"
+  ],
+  "key": {
+    "T": { "item": "minecraft:cherry_planks" },
+    "L": { "item": "minecraft:lapis_lazuli" },
+    "S": { "item": "minecraft:stick" }
+  },
+  "result": {
+    "item": "jiuwei:peach_sword",
+    "count": 1
+  }
+}

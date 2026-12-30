@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "wall=false,facing=north": { "model": "jiuwei:block/phone_floor", "y": 180 },
+    "wall=false,facing=east":  { "model": "jiuwei:block/phone_floor", "y": 270 },
+    "wall=false,facing=south": { "model": "jiuwei:block/phone_floor", "y": 0 },
+    "wall=false,facing=west":  { "model": "jiuwei:block/phone_floor", "y": 90 },
+
+    "wall=true,facing=north":  { "model": "jiuwei:block/phone_wall", "y": 180 },
+    "wall=true,facing=east":   { "model": "jiuwei:block/phone_wall", "y": 270 },
+    "wall=true,facing=south":  { "model": "jiuwei:block/phone_wall", "y": 0 },
+    "wall=true,facing=west":   { "model": "jiuwei:block/phone_wall", "y": 90 }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.ziyete.jiuwei.mixin.beware",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [],
+  "client": [
+    "BewareBlackScreenMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

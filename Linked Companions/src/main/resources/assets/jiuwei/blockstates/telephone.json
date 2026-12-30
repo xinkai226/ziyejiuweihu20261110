@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "jiuwei:block/telephone"},
+    "facing=east": {"model": "jiuwei:block/telephone", "y": 90},
+    "facing=south": {"model": "jiuwei:block/telephone", "y": 180},
+    "facing=west": {"model": "jiuwei:block/telephone", "y": 270}
+  }
+}

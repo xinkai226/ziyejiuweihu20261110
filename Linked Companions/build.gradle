@@ -1,0 +1,265 @@
+// Don't see a feature you're wanting to use?
+// See our MDKExamples repository for minimal examples for features like JarInJar
+// https://github.com/MinecraftForge/MDKExamples
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'java'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[7.0,8)'
+    id 'net.minecraftforge.renamer' version '1.1.8+' // Required on all versions which use SRG maps at runtime.
+}
+
+// 0.6.68 起不再使用 net.minecraftforge.jarjar 插件：它需要从 plugins.gradle.org 拉取 jarjar-gradle，
+// 本机 JVM 在那站 TLS 握手被中断（Remote host terminated the handshake），构建直接失败。
+// 改为手工 jar-in-jar（不做 remap、不联网），实现见文件末尾「jar-in-jar」段。
+
+version = mod_version
+group = mod_group_id
+base.archivesName = mod_archives_name
+
+// Mojang ships Java 17 to end users in 1.18+, so your mod should target Java 17.
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+println "Java: ${providers.systemProperty('java.version').get()}, " +
+        "JVM: ${providers.systemProperty('java.vm.version').get()} (${providers.systemProperty('java.vendor').get()}), " +
+        "Arch: ${providers.systemProperty('os.arch').get()}"
+
+minecraft {
+    // Declare which mappings to use
+    mappings channel: mapping_channel, version: minecraft_version
+
+    // Access Transformer files may now be automatically detected, or explicitly declared.
+    // Setting the below flag will cause ForgeGradle to look for META-INF/accesstransformer.cfg
+    // Alternatively, provide it a file(<path>) or files(<paths>) for explicitly declared files. If you use any
+    // explicitly declared access transformers, all transformers must be also declared in the mods.toml
+    // accessTransformer = true
+
+    runs {
+        configureEach {
+            workingDir.convention layout.projectDirectory.dir('run')
+
+            //systemProperty 'forge.logging.markers', 'REGISTRIES'
+
+            args "-mixin.config=${mod_id}.mixins.json", "-mixin.config=${mod_id}.jm.mixins.json"
+        }
+
+        register('client') {
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            // 0.6.76：dev 里 GeckoLib 的 mixin refmap 是 srg 名，直接套到 dev 的 official 名会找不到目标。
+            // 打开 refmap 重映射后 dev 才能进标题界面（发布包不受影响）。
+            systemProperty 'mixin.env.remapRefMap', 'true'
+            systemProperty 'mixin.env.refMapRemappingFile',
+                    new File(gradle.gradleUserHomeDir,
+                            'caches/minecraftforge/forgegradle/slime-launcher/cache/net/minecraftforge/forge/' +
+                                    '1.20.1-47.4.29/mappings/srgs/06c0fde57b001ddf1b44275429f017e9c55576cc/srg-mcp.srg')
+                            .absolutePath
+            // 自测业力显示时临时打开（dev 没装 God，用假值 62 验证排版；本工程 dev 侧 geckolib 跑不起来，留作参考）：
+            // systemProperty 'jiuwei.godkarma', '62'
+            // systemProperty 'jiuwei.chatshot', 'true'
+            // args '--quickPlaySingleplayer', 'JiuweiTest'
+        }
+
+        register('server') {
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            args '--nogui'
+        }
+
+        register('gameTestServer') {
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+        }
+
+        register('data') {
+            workingDir = layout.projectDirectory.dir('run-data')
+
+            args '--mod', mod_id, '--all', '--output', layout.projectDirectory.dir('src/generated/resources'), '--existing', layout.projectDirectory.dir('src/main/resources')
+        }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    // 音乐解码：mp3spi / vorbisspi 在 Maven Central
+    mavenCentral()
+    // GeckoLib 官方仓库（实体模型/动画）
+    maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+    // Needed for JEI
+    // maven { url = 'https://maven.blamejared.com/' }
+}
+
+// 音乐播放用到的解码库：单独一个 configuration，最后合并进主 jar
+configurations {
+    embed
+    // 让 embed 里的库也参与编译（zxing 需要在源码里直接 new QRCodeWriter）
+    implementation.extendsFrom(embed)
+}
+
+dependencies {
+    // Minecraft/Forge itself
+    implementation minecraft.dependency("net.minecraftforge:forge:$minecraft_version-$forge_version")
+    // GeckoLib：Bedrock 模型与动画运行时
+    // 编译用 renamer 重映射过的版本（official 名），运行时装原始 SRG 版：
+    //   implementation = 编译
+    //   jarJar         = 把 geckolib 本体嵌进主 jar（玩家只放一个 jar 也不缺前置）
+    implementation renamer.dependency("software.bernie.geckolib:geckolib-forge-1.20.1:${geckolib_version}")
+    // 内嵌用的是 libs/ 里的「官方原版 jar」（玩家直接能跑的那份，SRG 名），不是上面 renamer 重映射出来的那份。
+    // 打包动作在文件末尾「jar-in-jar」段，清单在 src/main/resources/META-INF/jarjar/metadata.json。
+    // 旅行地图 API（JourneyMap 自带的 v2 API 包）：仅编译期用，运行时由 JourneyMap 自己提供
+    compileOnly files('libs/journeymap-api-forge-1.20.1-2.0.0.jar')
+    // 永恒枪械工坊（TACZ）：仅编译期引用，用于给弹匣容量写 mixin（按物品算，不改全局 GunData）
+    // 运行时由整合包里的 tacz 提供；没装 tacz 时 tacz mixin 配置整体跳过
+    compileOnly files('libs/tacz-forge-1.20.1-1.2.0-hotfix.jar')
+    // 音频解码：mp3（mp3spi+jlayer）、ogg（vorbisspi）+ 公共 tritonus-share
+    embed 'com.googlecode.soundlibs:mp3spi:1.9.5.4'
+    embed 'com.googlecode.soundlibs:vorbisspi:1.0.3.3'
+    // 网易云扫码登录：在游戏里直接画二维码
+    embed 'com.google.zxing:core:3.5.3'
+    // HLS(m3u8) 电台：jcodec 内含纯 Java 的 AAC 解码器（JAAD），用来解 TS 分片里的 AAC 音轨
+    embed 'org.jcodec:jcodec:0.2.5'
+    // A 3rd party mod, which needs to be deobfuscated from SRG names to the mappings we're using
+    // implementation renamer.dependency('mezz.jei:jei-1.20.1-forge:15.20.0.129')
+    // annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+}
+
+// This block of code expands all declared replace properties in the specified resource targets.
+// A missing property will result in an error. Properties are expanded using ${} Groovy notation.
+// When "copyIdeResources" is enabled, this will also run before the game launches in IDE environments.
+// See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
+tasks.named('processResources', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+            forge_version: forge_version, forge_version_range: forge_version_range,
+            loader_version_range: loader_version_range,
+            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+            mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.property('replaceProperties', replaceProperties)
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+    // 0.6.76 修 dev 启动：META-INF/jarjar/metadata.json 在 dev 的 classes 里会被 FML 当成本地 jar-in-jar
+    // 去解析，而真 jar 只在 libs 里，于是 runClient 直接崩在 JarJarDependencyLocator。
+    // 这里让它不进 dev 资源，改由 jar 任务统一注入（发布包内容不变）。
+    exclude 'META-INF/jarjar/**'
+}
+
+// Example for how to get properties into the manifest for reading at runtime.
+tasks.named('jar', Jar) {
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : '1', // We are version 1 of ourselves
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors
+        ])
+        attributes['MixinConfigs'] = "${mod_id}.mixins.json,${mod_id}.god.mixins.json,${mod_id}.tacz.mixins.json,${mod_id}.beware.mixins.json,${mod_id}.jm.mixins.json"
+    }
+    // 音乐解码库（mp3spi/jlayer/vorbisspi/tritonus）直接合并进主 jar
+    // 两个库自带同名的 SPI 服务文件，这里统一排除后用手工合并的版本
+    from({ configurations.embed.collect { it.isDirectory() ? it : zipTree(it) } }) {
+        exclude 'META-INF/services/**'
+        exclude 'META-INF/MANIFEST.MF'
+        // mp3spi 与 vorbisspi 都带 javazoom/spi/PropertiesContainer，保留先出现的
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
+    from('libs/spi') { into 'META-INF/services' }
+    // jar-in-jar：把官方原版 GeckoLib 原样塞进 META-INF/jarjar/（不解压，运行时由 FML 的 JarJar 解开加载）。
+    // 玩家 mods 目录里有更高版本时，FML 会按 metadata.json 的 version.range 择优用他装的那份。
+    into('META-INF/jarjar') {
+        from file("libs/geckolib-forge-1.20.1-${geckolib_version}.jar")
+        from('src/main/resources/META-INF/jarjar/metadata.json')
+    }
+    // This artifact will not be renamed. While this will not launch in production
+    // the artifact may be helpful for other developers if your mod is used as a library.
+    // By assigning this archive classifier, jar file name will end in '-unobfuscated'
+    // e.g. 'examplemod-1.0-unobfuscated.jar'
+    archiveClassifier = 'unobfuscated'
+}
+
+// Set the default mappings file to our default minecraft dependency
+// This must be done after `minecraft.dependency('coords')` has been done so that gradle knows what dependency we want
+// This mapping will be used by default for all renamer tasks, including deobfuscating dependencies
+// You can still override each specific task, this is just to save repeating yourself in your buildscript.
+renamer.mappings.from minecraft.dependency.toSrgFile
+
+// If you are choosing to use mixins, you must give Renamer the additional information for it to handle the refmaps.
+//renamer.enableMixinRefmaps {
+//    config "${mod_id}.mixins.json"
+//    refMap "${mod_id}.refmap.json"
+//}
+
+// Creates a task named 'renameJar'
+renamer.classes(tasks.named('jar', Jar)) {
+    // This artifact will be remapped according to the provided mappings file
+    // Setting the classifier to '' will attach no extra details to the file name.
+    // e.g. 'examplemod-1.0.jar'
+    archiveClassifier = ''
+    // Unless set globally like above, You need to point to the mappings you wish to apply, typically this is
+    // the Mapped names to SRG for older versions.
+    // ForgeGradle/Mavenizer generate these files for the dependencies you declare. So you can use the helper.
+    // Or you can specify the file or dependency if you host them yourself.
+    // map.from minecraft.dependency.toSrgFile
+
+    // The mixin AP does not include all annotated entries, instead containing some in the augmented mappings.
+    // So, if you are using mixins or have dependencies which use them, uncomment the below line to tell renamer
+    // that the generated mappings are available. See the MDKExample for more details.
+    // mappings renamer.mixin.generatedMappings
+}
+
+// Example configuration to allow publishing using the maven-publish plugin
+// We recommend publishing all of your artifacts to publicly accessible maven so that others can easily consume them as dependencies
+publishing {
+    repositories {
+        // Publishing to a local folder makes it easy to see exactly what you would publish to a real server
+        maven { url = layout.projectDirectory.dir('repo').asFile.toURI() }
+    }
+
+    publications.register('mavenJava', MavenPublication) {
+        from components.java // Publish the normal jar
+        artifact renameJar // Publish the renamed jar in addition
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+// IntelliJ no longer downloads javadocs and sources by default, this tells Gradle to force IntelliJ to do it.
+idea.module { downloadJavadoc = downloadSources = true }
+
+// ---- 出包自动归档（0.6.80 起）--------------------------------------------------
+// 目的：clean / 任何清理都清不掉历史版本。build/libs 里的每个 jar 在 build 结束后
+// 自动复制一份到工程根的「旧包」目录。哪怕以后谁跑了 clean build，旧包里永远是全集。
+tasks.register('archiveJars') {
+    group = 'publish'
+    description = '把 build/libs 里的所有 jar 归档到工程根的「旧包」目录'
+    def libsPath = layout.buildDirectory.dir('libs').get().asFile.absolutePath
+    def destPath = new File(rootDir.parentFile, '旧包').absolutePath
+    doLast {
+        def libsDir = new File(libsPath)
+        def dest = new File(destPath)
+        if (!dest.isDirectory()) {
+            dest.mkdirs()
+        }
+        def jars = libsDir.listFiles()?.findAll { it.isFile() && it.name.toLowerCase().endsWith('.jar') } ?: []
+        jars.sort { it.name }.each { f ->
+            def target = new File(dest, f.name)
+            if (target.isFile() && target.length() == f.length()) {
+                println "[归档] 已存在，跳过: ${f.name}"
+            } else {
+                java.nio.file.Files.copy(f.toPath(), target.toPath(),
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                println "[归档] ${f.name} -> 旧包"
+            }
+        }
+        def total = dest.listFiles()?.findAll { it.isFile() && it.name.toLowerCase().endsWith('.jar') }?.size() ?: 0
+        println "[归档] 完成，旧包现有 ${total} 个 jar"
+    }
+}
+
+tasks.named('build').configure { finalizedBy 'archiveJars' }

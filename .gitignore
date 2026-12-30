@@ -1,0 +1,18 @@
+# 构建产物与本地运行目录（源码以外的都不要进仓库）
+Linked Companions/build/
+Linked Companions/.gradle/
+Linked Companions/run/
+Linked Companions/logs/
+Linked Companions/test-shots/
+Linked Companions/libs/
+Linked Companions-fabric/build/
+Linked Companions-fabric/.gradle/
+Linked Companions-fabric/run/
+Linked Companions-fabric/logs/
+Linked Companions-fabric/test-shots/
+Linked Companions-fabric/libs/
+*.log
+*.class
+Linked Companions/config/
+Linked Companions-fabric/config/
+
