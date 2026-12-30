@@ -345,14 +345,24 @@ Client display options (Forge uses `jiuwei-client.toml`): `marksHud`, `marksHudF
 
 ## Building from source
 
-JDK 17 is required.
+JDK 17 is required. **Before you start, drop three third-party jars into `libs/`** — they are large and each carries its own licence, so they are not shipped with the repository:
+
+| File to place in `libs/` | Where it comes from |
+|---|---|
+| `geckolib-forge-1.20.1-4.8.6.jar` | GeckoLib 4.8.6 (Forge / 1.20.1) from CurseForge or Modrinth — that is already the file name. It gets embedded into the built jar, so the version must match `geckolib_version` in `gradle.properties` |
+| `journeymap-api-forge-1.20.1-2.0.0.jar` | JourneyMap API (1.20.1 / 2.0.0), from the official JourneyMap maven repository or the "JourneyMap API" CurseForge project page |
+| `tacz-forge-1.20.1-1.2.0-hotfix.jar` | Timeless and Classics Zero (1.20.1 Forge / 1.2.0-hotfix) — **rename the download** to exactly this |
+
+The two files under `libs/spi/` are already in the repository; nothing to prepare there.
+
+Then build:
 
 ```bash
 # Forge (the source is at this repository's root)
 ./gradlew build
 ```
 
-The artifact lands in `build/libs/`. The mod version is `mod_version` in `gradle.properties`.
+The artifact lands in `build/libs/`. The mod version is `mod_version` in `gradle.properties`. A missing jar fails at compile time or in the `jarJar` step — it does not silently "succeed".
 
 ---
 
@@ -421,7 +431,7 @@ Full text: [使用范围.md](使用范围.md) (Chinese) — an English copy of t
 
 ## License and credits
 
-Apart from the two prohibitions listed under Terms of use, see `LICENSE.txt` and `CREDITS.txt` in this repository. A Chinese-language guide to the licensing is in [许可说明.md](许可说明.md).
+Apart from the two prohibitions listed under Terms of use, see `LICENSE.txt` in this repository (source code under LGPL 2.1, with `assets/jiuwei` art handled separately). A Chinese-language guide to the licensing is in [许可说明.md](许可说明.md).
 
 <img width="1280" height="720" alt="spawn selection screen" src="https://github.com/user-attachments/assets/6179175b-4660-46cf-a6fc-03699b13e207" />
 

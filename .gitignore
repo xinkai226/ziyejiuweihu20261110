@@ -20,7 +20,9 @@ build
 # 本地运行 / 构建产物
 run
 logs
-libs
+# 第三方 jar 与解包目录不入库（构建前自备，见 README「从源码构建」）
+libs/*.jar
+libs/shape_shifter_curse-*/
 test-shots
 config
 *.log

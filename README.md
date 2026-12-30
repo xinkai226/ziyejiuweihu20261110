@@ -343,15 +343,24 @@ The God（业力字段对接除外）、雾中人、危言耸听（Alarmist）�
 
 ## 从源码构建
 
-需要 JDK 17。
+需要 JDK 17。**动手前先把三个第三方 jar 放进 `libs/`** —— 它们体积大、各自有独立许可，所以不随仓库提供：
+
+| 放到 `libs/` 的文件名 | 从哪来 |
+|---|---|
+| `geckolib-forge-1.20.1-4.8.6.jar` | GeckoLib 4.8.6（Forge / 1.20.1），CurseForge 或 Modrinth 下载下来就是这个名字。构建时会被内嵌进成品 jar，版本要跟 `gradle.properties` 里的 `geckolib_version` 对上 |
+| `journeymap-api-forge-1.20.1-2.0.0.jar` | JourneyMap API（1.20.1 / 2.0.0），JourneyMap 官方 maven 仓库或 CurseForge「JourneyMap API」项目页 |
+| `tacz-forge-1.20.1-1.2.0-hotfix.jar` | Timeless and Classics Zero（1.20.1 Forge / 1.2.0-hotfix），下载后**改成这个名字**放进 `libs/` |
+
+`libs/spi/` 下的两个文件是仓库自带的，不用自己准备。
+
+目录建好之后直接构建：
 
 ```bash
 # Forge（源码就在本仓库根目录）
 ./gradlew build
-
 ```
 
-产物在各自 `build/libs/`，Mod 版本号写在 `gradle.properties` 的 `mod_version`。
+产物在 `build/libs/`，Mod 版本号写在 `gradle.properties` 的 `mod_version`。缺任一 jar 时构建会在编译期或 `jarJar` 阶段报错，不会"看起来成功"。
 
 ---
 
@@ -416,7 +425,7 @@ The God（业力字段对接除外）、雾中人、危言耸听（Alarmist）�
 
 ## 许可与致谢
 
-除「使用范围」里列出的两条禁止项外，其余详见仓库内的 `LICENSE.txt` 与 `CREDITS.txt`；中文导读见 [许可说明.md](许可说明.md)。
+除「使用范围」里列出的两条禁止项外，其余详见仓库内的 `LICENSE.txt`（源码 LGPL 2.1 + `assets/jiuwei` 美术资源另议）；中文导读见 [许可说明.md](许可说明.md)。
 <img width="1280" height="720" alt="出生选择界面_0 3 35" src="https://github.com/user-attachments/assets/6179175b-4660-46cf-a6fc-03699b13e207" />
 
 <img width="1280" height="720" alt="商店主界面_0 3 35" src="https://github.com/user-attachments/assets/e7ea40a7-0ec3-4b5c-9253-f309c209bf3b" />
