@@ -341,13 +341,9 @@ The God（业力字段对接除外）、雾中人、危言耸听（Alarmist）�
 需要 JDK 17。
 
 ```bash
-# Forge
-cd Linked Companions
+# Forge（源码就在本仓库根目录）
 ./gradlew build
 
-# Fabric
-cd Linked Companions-fabric
-./gradlew build
 ```
 
 产物在各自 `build/libs/`，Mod 版本号写在 `gradle.properties` 的 `mod_version`。
