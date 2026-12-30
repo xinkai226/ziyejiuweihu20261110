@@ -1,9 +1,10 @@
 # Linked Companions
 
-> A Minecraft survival mod where you forge a bond with companions — a fox and a wolf — and fight side by side in a merged form.
-> Minecraft 1.20.1 · Forge 47.x / Fabric · Required on both client and server
+**English** | [简体中文](README.md)
 
-[中文介绍](README.md)
+> A Minecraft survival mod where you forge a bond with companions — a fox and a wolf — and fight side by side in a merged form.
+
+> Minecraft 1.20.1 · Forge 47.x / Fabric · Required on both client and server
 
 ---
 
@@ -186,13 +187,14 @@ Four radio quest types — **capture / hunt / deliver / sabotage** — plus one 
 
 ## Key bindings
 
-Defaults. Change them under **Options → Controls → Key Binds → 九尾**.
+Defaults. Change them under **Options → Controls → Key Binds → Jiuwei**.
 
 | Key | Action |
 |---|---|
 | J | Link / unlink (merged form) |
 | Q | Ice skill (pool slot 1, merged form only) |
 | E | Form skill (pool slot 2, merged form only) |
+| V | Ice Cone (pool slot 3, merged form only) |
 | X | Heavy strike / ultimate (always available) |
 | K | Ultimate wheel |
 | F | Nine-Tailed panel; with the crosshair on a target it also handles evacuation, beacon entry, pet resupply and pickup |
