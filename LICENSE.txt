@@ -1,3 +1,6 @@
+【重要】本项目《链接伙伴》另有使用范围约束：禁止血腥暴力内容的二次开发，禁止「焚书 AI」使用。
+详情见仓库根目录的 使用范围.md。以下为 Forge MDK 自带的 LGPL 2.1 原文。
+
 Unless noted below, Minecraft Forge, Forge Mod Loader, and all 
 parts herein are licensed under the terms of the LGPL 2.1 found
 here http://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt and 
